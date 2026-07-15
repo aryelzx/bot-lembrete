@@ -1,0 +1,36 @@
+@page
+@model Alarme.Web.Pages.Lembretes.EditarModel
+
+<h1>Editar lembrete</h1>
+
+<div class="card">
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <label asp-for="Mensagem">Mensagem</label>
+        <input asp-for="Mensagem" />
+        <span asp-validation-for="Mensagem" class="erro"></span>
+
+        <label asp-for="Horario">Horário</label>
+        <input asp-for="Horario" type="time" />
+
+        <label asp-for="TipoRecorrencia">Recorrência</label>
+        <select asp-for="TipoRecorrencia" asp-items="Html.GetEnumSelectList<TipoRecorrencia>()"></select>
+
+        <label>Dias da semana (se recorrência = Dias da semana)</label>
+        <div>
+            @foreach (var dia in Enum.GetValues<DiaDaSemana>().Where(d => d != DiaDaSemana.Nenhum))
+            {
+                <label class="checkbox-row">
+                    <input type="checkbox" name="DiasSelecionados" value="@dia" checked="@Model.DiasSelecionados.Contains(dia)" /> @dia
+                </label>
+            }
+        </div>
+
+        <div class="top-actions" style="margin-top: 1.5rem;">
+            <button type="submit" class="btn-primary">Salvar</button>
+            <a class="btn" href="/Lembretes/Index">Cancelar</a>
+        </div>
+    </form>
+</div>

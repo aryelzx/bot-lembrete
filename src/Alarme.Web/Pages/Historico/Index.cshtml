@@ -1,0 +1,35 @@
+@page
+@model Alarme.Web.Pages.Historico.IndexModel
+
+<h1>Histórico de disparos</h1>
+
+<div class="card">
+    @if (Model.Logs.Count == 0)
+    {
+        <p class="empty">Nenhum disparo registrado ainda.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Mensagem</th>
+                    <th>Disparado em</th>
+                    <th>Status</th>
+                    <th>Erro</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model.Logs)
+                {
+                    <tr>
+                        <td data-label="Mensagem">@log.MensagemEnviada</td>
+                        <td data-label="Disparado em">@log.DisparadoEm.LocalDateTime.ToString("g")</td>
+                        <td data-label="Status"><span class="badge @(log.Sucesso ? "badge-sucesso" : "badge-falha")">@(log.Sucesso ? "Sucesso" : "Falha")</span></td>
+                        <td data-label="Erro">@log.ErroDetalhe</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

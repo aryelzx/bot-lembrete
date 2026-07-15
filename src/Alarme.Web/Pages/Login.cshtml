@@ -1,0 +1,39 @@
+@page
+@model Alarme.Web.Pages.LoginModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <title>Alarme — Login</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f4f5f7; }
+        form { background: white; padding: 2.25rem; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e4e6eb; width: 300px; }
+        h2 { margin: 0 0 1.25rem; color: #4f46e5; }
+        label { display: block; margin-top: 0.9rem; font-weight: 600; font-size: 0.9rem; }
+        input { padding: 0.6rem 0.7rem; border-radius: 8px; border: 1px solid #e4e6eb; width: 100%; font-size: 0.95rem; }
+        input:focus { outline: 2px solid #4f46e5; outline-offset: -1px; border-color: #4f46e5; }
+        button { margin-top: 1.5rem; width: 100%; padding: 0.65rem; border-radius: 8px; border: none; background: #4f46e5; color: white; cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+        button:hover { background: #4338ca; }
+        .erro { color: #dc2626; margin-top: 0.75rem; font-size: 0.88rem; }
+    </style>
+</head>
+<body>
+    <form method="post">
+        @Html.AntiForgeryToken()
+        <h2>Alarme</h2>
+        <label asp-for="Username">Usuário</label>
+        <input asp-for="Username" autofocus />
+        <label asp-for="Password">Senha</label>
+        <input asp-for="Password" type="password" />
+        <button type="submit">Entrar</button>
+        @if (Model.Erro is not null)
+        {
+            <p class="erro">@Model.Erro</p>
+        }
+    </form>
+</body>
+</html>

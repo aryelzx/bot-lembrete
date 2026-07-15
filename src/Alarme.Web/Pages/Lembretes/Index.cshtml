@@ -1,0 +1,61 @@
+@page
+@model Alarme.Web.Pages.Lembretes.IndexModel
+
+<h1>Lembretes</h1>
+
+<div class="top-actions">
+    <a class="btn btn-primary" href="/Lembretes/Criar">+ Novo lembrete</a>
+</div>
+
+<div class="card">
+    @if (Model.Lembretes.Count == 0)
+    {
+        <p class="empty">Nenhum lembrete cadastrado ainda.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Mensagem</th>
+                    <th>Horário</th>
+                    <th>Recorrência</th>
+                    <th>Status</th>
+                    <th>Último disparo</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var l in Model.Lembretes)
+                {
+                    <tr>
+                        <td data-label="Mensagem">@l.Mensagem</td>
+                        <td data-label="Horário">@l.Horario.ToString("HH:mm")</td>
+                        <td data-label="Recorrência">
+                            @(l.TipoRecorrencia switch
+                            {
+                                TipoRecorrencia.Unico => "Uma vez",
+                                TipoRecorrencia.Diario => "Diário",
+                                TipoRecorrencia.DiasDaSemana => l.DiasDaSemana.ToString(),
+                                _ => "-",
+                            })
+                        </td>
+                        <td data-label="Status"><span class="badge @(l.Ativo ? "badge-ativo" : "badge-inativo")">@(l.Ativo ? "Ativo" : "Inativo")</span></td>
+                        <td data-label="Último disparo">@(l.UltimoDisparoEm?.LocalDateTime.ToString("g") ?? "—")</td>
+                        <td data-label="">
+                            <div class="actions">
+                                <a class="btn" href="/Lembretes/Editar?id=@l.Id">Editar</a>
+                                <form class="inline" method="post" asp-page-handler="ToggleAtivo" asp-route-id="@l.Id">
+                                    <button type="submit">@(l.Ativo ? "Desativar" : "Ativar")</button>
+                                </form>
+                                <form class="inline" method="post" asp-page-handler="Delete" asp-route-id="@l.Id" onsubmit="return confirm('Excluir este lembrete?');">
+                                    <button type="submit" class="btn-danger">Excluir</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

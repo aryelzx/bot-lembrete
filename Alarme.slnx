@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Alarme.Domain/Alarme.Domain.csproj" />
+    <Project Path="src/Alarme.Infrastructure/Alarme.Infrastructure.csproj" />
+    <Project Path="src/Alarme.Web/Alarme.Web.csproj" />
+  </Folder>
+</Solution>

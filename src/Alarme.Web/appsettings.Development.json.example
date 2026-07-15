@@ -1,0 +1,22 @@
+{
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Debug"
+    }
+  },
+  "ConnectionStrings": {
+    "Default": "Host=aws-0-us-west-2.pooler.supabase.com;Port=5432;Database=postgres;Username=postgres.SEU_PROJETO;Password=SUA_SENHA;SSL Mode=Require;Trust Server Certificate=true;Keepalive=30"
+  },
+  "EvolutionApi": {
+    "BaseUrl": "http://localhost:8080",
+    "Instance": "SUA_INSTANCIA",
+    "ApiKey": "SUA_API_KEY"
+  },
+  "Alarme": {
+    "NumeroDestino": "55DDDNUMERO"
+  },
+  "Auth": {
+    "Username": "SEU_USUARIO",
+    "PasswordHash": "GERAR_VIA_/dev/hash"
+  }
+}
