@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/*.user
+.git/
+.env
+src/Alarme.Web/logs/
+src/Alarme.Web/appsettings.Development.json
+src/Alarme.Web/appsettings.Production.json
